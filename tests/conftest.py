@@ -54,7 +54,7 @@ class Content:
     def write_site(self, **overrides) -> None:
         data = {k: v for k, v in {**SITE, **overrides}.items() if v is not None}
         (self.root / "site.yaml").write_text(
-            yaml.safe_dump(data, allow_unicode=True), encoding="utf-8"
+            yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8"
         )
 
     def add_item(self, folder: str, photos: int = 1, **overrides) -> Path:
