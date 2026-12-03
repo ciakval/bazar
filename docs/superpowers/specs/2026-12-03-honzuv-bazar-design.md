@@ -97,7 +97,7 @@ Any key not listed here makes validation fail.
 
 ### Detail page `/<slug>/`
 
-- **Gallery:** horizontal swipe using CSS scroll-snap, with a "1 / 5" counter. Arrow buttons and keyboard arrows work on desktop, and clicking a photo opens the full-size image. Photos are not cropped. Alt text is "<title>, foto N".
+- **Gallery:** horizontal swipe using CSS scroll-snap, with a "1 / 5" counter. Arrow buttons and keyboard arrows work on desktop, and clicking a photo opens the full-size image. Photos are not cropped. Alt text is `<title>, foto N`.
 - "Zpět na nabídku" link back to the index.
 - Title, price (with `price_new` if set), and status as text, not only colour.
 - A definition list: Stav, Počet (only when quantity > 1), Vyzvednutí, Přidáno. Dates are absolute ("3. prosince 2026").
