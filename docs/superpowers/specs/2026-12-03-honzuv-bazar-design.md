@@ -35,7 +35,8 @@ items/
     photos/01.jpg 02.jpg …
 ```
 
-- **Folder name:** `YYYY-MM-<slug>`. The URL is `/<slug>/`, with the date prefix removed. The prefix only keeps folders in chronological order. Slugs must be unique, and the validator enforces this.
+- **Folder name:** `YYYY-MM-<slug>`. The URL is `/<slug>/`, with the date prefix removed. The prefix only keeps folders in chronological order. Slugs must be unique and use only lowercase ASCII letters, digits and dashes. The validator enforces both.
+- **Skipped folders:** folders whose name starts with `_` are ignored by the build. The examples `items/_priklad-kolo` and `items/_priklad-monitor` are templates to copy, and fixtures for tests.
 - **Photos:** any JPEG, PNG or WebP in `photos/`, sorted by filename. The first one is the cover photo. At least one photo is required.
 
 ### `site.yaml`

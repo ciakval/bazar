@@ -1,0 +1,14 @@
+# EXAMPLE item (folders starting with "_" are skipped by the build).
+# Shows a free, reserved item with more than one piece.
+
+title: Monitor Dell 24" (P2419H)
+category: elektronika
+status: reserved
+price: zdarma
+condition: funkční, bez vadných pixelů
+quantity: 2
+pickup: Praha 4 – Krč, nebo přivezu po Praze
+added: 2026-12-03
+description: |
+  24" IPS, Full HD (1920 × 1080), vstupy HDMI, DisplayPort, VGA.
+  Včetně napájecího a HDMI kabelu, stojan nastavitelný na výšku.

@@ -1,0 +1,19 @@
+# EXAMPLE item (folders starting with "_" are skipped by the build).
+# Copy this folder to items/YYYY-MM-<slug>/, e.g. items/2026-12-kolo-author/
+# → page URL /kolo-author/
+
+title: Horské kolo Author Basic
+category: sport              # one of the keys in site.yaml → categories
+status: available            # available | reserved | sold
+price: 3500                  # whole Kč; or: zdarma | dohodou
+price_new: 9000              # optional: what it cost new (Kč)
+condition: dobrý, drobné škrábance na rámu
+added: 2026-12-03            # YYYY-MM-DD
+# quantity: 1                # optional, default 1; shown only when > 1
+# pickup: Praha 4 – Krč      # optional, default from site.yaml
+description: |
+  Rám 19", kola 26", 21 rychlostí (Shimano). Jezdilo se málo,
+  posledních pět let stálo ve sklepě.
+
+  - nové pláště 2024
+  - **bez** stojánku a světel

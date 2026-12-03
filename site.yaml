@@ -1,0 +1,16 @@
+title: Honzův bazar
+intro: |
+  Prodávám a rozdávám věci, které už nepotřebuju. Vyzvednutí v Praze,
+  po domluvě i jinde. Věci jsou použité a bez záruky – na cokoli se ptejte.
+seller_name: Honza Remeš
+email: ciakval+bazar@gmail.com
+phone: ""            # e.g. "+420 777 123 456" (shown as text + tel: link) — FILL IN
+whatsapp: ""         # digits only, e.g. "420777123456" (for wa.me links) — FILL IN
+default_pickup: Praha
+hide_sold_by_default: true
+base_url: https://bazar.remesh.cz
+categories:          # key: display name; order = order of filter chips
+  nabytek: Nábytek
+  elektronika: Elektronika
+  sport: Sport
+  ostatni: Ostatní
