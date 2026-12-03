@@ -38,6 +38,10 @@ a { color: inherit; }
 }
 .intro { max-width: 40rem; color: var(--muted); }
 .intro p { margin: 0.5rem 0 0; }
+.terms { max-width: 40rem; margin-top: 0.75rem; padding: 0.6rem 0.9rem; border-left: 4px solid var(--tape); background: #fff; }
+.terms p { margin: 0; }
+.terms p + p { margin-top: 0.35rem; }
+.seller .terms { margin: 0 0 0.75rem; color: var(--ink); }
 
 /* Category chips (JS only) */
 .chips { display: flex; gap: 0.4rem; overflow-x: auto; padding: 1rem 0 0.5rem; scrollbar-width: none; }

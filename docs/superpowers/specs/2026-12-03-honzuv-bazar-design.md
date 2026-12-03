@@ -23,6 +23,7 @@ Inspiration: https://bazar.liborb.cz. This design keeps its pre-filled contact b
 | Statuses | `available`, `reserved`, `sold`. Sold items stay on the site and are hidden by default behind a visible "show" line. |
 | Prices | A number (Kč), `zdarma` or `dohodou` |
 | Layout | Card grid index plus one detail page per item |
+| Pickup and discounts | **Personal pickup in Brno only**, no shipping or delivery. Discounts for buying several items or for charitable use (kids' clubs etc.). Both are stated in `site.yaml` `terms`, which shows on the index and **on every item page**. |
 | Hosting | Static files in a Caddy container on Bombur, deployed by the standard bombur-deploy pipeline |
 
 ## Content model
@@ -49,7 +50,9 @@ seller_name: Honza Remeš
 email: ciakval+bazar@gmail.com
 phone: "+420…"        # optional ("" = not shown); text + tel: link
 whatsapp: "420…"      # optional ("" = no WhatsApp button); digits only, for wa.me links
-default_pickup: Praha …
+terms: |              # Markdown, shown under the intro and on every item page
+  **Pouze osobní vyzvednutí v Brně** … slevy při koupi více věcí / pro dobrou věc …
+default_pickup: Brno
 hide_sold_by_default: true
 base_url: https://bazar.remesh.cz
 categories:           # key: display name; order = chip order

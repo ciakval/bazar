@@ -1,12 +1,17 @@
 title: Honzův bazar
 intro: |
-  Prodávám a rozdávám věci, které už nepotřebuju. Vyzvednutí v Praze,
-  po domluvě i jinde. Věci jsou použité a bez záruky – na cokoli se ptejte.
+  Prodávám a rozdávám věci, které už nepotřebuju. Věci jsou použité
+  a bez záruky – na cokoli se ptejte.
+terms: |             # shown under the intro and on every item page
+  **Pouze osobní vyzvednutí v Brně**, věci neposílám ani nevozím.
+
+  Když si vezmete víc věcí najednou, nebo když poslouží dobré věci
+  (dětský kroužek, oddíl, školka, neziskovka…), rád slevím – napište.
 seller_name: Honza Remeš
 email: ciakval+bazar@gmail.com
-phone: ""            # e.g. "+420 777 123 456" (shown as text + tel: link) — FILL IN
-whatsapp: ""         # digits only, e.g. "420777123456" (for wa.me links) — FILL IN
-default_pickup: Praha
+phone: ""            # e.g. "+420 777 123 456" (shown as text + tel: link) — FILL IN or leave empty
+whatsapp: ""         # digits only, e.g. "420777123456" (for wa.me links) — FILL IN or leave empty
+default_pickup: Brno
 hide_sold_by_default: true
 base_url: https://bazar.remesh.cz
 categories:          # key: display name; order = order of filter chips

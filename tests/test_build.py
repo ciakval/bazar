@@ -170,3 +170,10 @@ def test_examples_flag(tmp_path):
 def test_real_content_builds(tmp_path):
     """The repo's own site.yaml and items/ must always build. CI runs this before deploying."""
     assert main(["--root", str(REPO_ROOT), "--out", str(tmp_path / "o"), "--cache", str(tmp_path / "c")]) == 0
+
+
+def test_terms_on_index_and_every_item_page(built):
+    terms = "Pouze osobní vyzvednutí v Brně. Při koupi více věcí slevím."
+    for rel in ["index.html", "kolo/index.html", "monitor/index.html", "stul/index.html"]:
+        assert terms in page(built, rel), rel
+    assert "Osobní vyzvednutí" in page(built, "kolo/index.html")

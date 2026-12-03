@@ -27,6 +27,7 @@ SITE_FIELDS: dict[str, type] = {
     "phone": str,
     "whatsapp": str,
     "default_pickup": str,
+    "terms": str,
     "hide_sold_by_default": bool,
     "base_url": str,
     "categories": dict,
@@ -52,6 +53,7 @@ class Site:
     phone: str
     whatsapp: str
     default_pickup: str
+    terms: str
     hide_sold_by_default: bool
     base_url: str
     categories: dict[str, str]

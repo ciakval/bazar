@@ -49,7 +49,7 @@
     <dl class="facts">
       <dt>Stav</dt><dd>{{ item.condition }}</dd>
       {% if item.quantity > 1 %}<dt>Počet</dt><dd>{{ item.quantity }} ks</dd>{% endif %}
-      <dt>Vyzvednutí</dt><dd>{{ item.pickup }}</dd>
+      <dt>Osobní vyzvednutí</dt><dd>{{ item.pickup }}</dd>
       <dt>Přidáno</dt><dd>{{ item.added|czech_date }}</dd>
     </dl>
     <div class="description">{{ item.description|markdown }}</div>

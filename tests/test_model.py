@@ -76,7 +76,7 @@ class TestItems:
         content.add_item("2026-12-kolo")
         [item] = load(content)
         assert item.quantity == 1
-        assert item.pickup == "Praha"
+        assert item.pickup == "Brno"
         assert item.price_new is None
 
     def test_price_words(self, content):

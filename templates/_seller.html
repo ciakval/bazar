@@ -1,4 +1,5 @@
 <section class="seller">
+  {% if site.terms %}<div class="terms">{{ site.terms|markdown }}</div>{% endif %}
   <p>Prodává {{ site.seller_name }}.{% if site.whatsapp %} Nejradši se domlouvám přes WhatsApp.{% endif %}</p>
   <p>E-mail: <span class="email">{{ site.email|obfuscate }}</span> <button type="button" class="link copy" hidden>Kopírovat</button></p>
   {% if site.phone %}

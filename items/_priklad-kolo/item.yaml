@@ -10,7 +10,7 @@ price_new: 9000              # optional: what it cost new (Kč)
 condition: dobrý, drobné škrábance na rámu
 added: 2026-12-03            # YYYY-MM-DD
 # quantity: 1                # optional, default 1; shown only when > 1
-# pickup: Praha 4 – Krč      # optional, default from site.yaml
+# pickup: Brno-Žabovřesky    # optional, default from site.yaml (always personal pickup)
 description: |
   Rám 19", kola 26", 21 rychlostí (Shimano). Jezdilo se málo,
   posledních pět let stálo ve sklepě.

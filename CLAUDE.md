@@ -30,6 +30,7 @@ Delete its folder, run `make test`, and commit.
 
 ## Rules
 
+- **Pickup is personal, in Brno only.** Never write about shipping or delivery. `site.yaml` `terms` (shown on every page) also offers discounts for buying several items or for charitable use, so don't repeat that in item descriptions.
 - **Photos in git keep their original metadata, including GPS location.** The build strips it from the published files only. That is why the GitHub repo must stay **private**.
 - Never put contact details other than those in `site.yaml` into pages. Phone and WhatsApp are optional there: an empty value hides them.
 - Raw HTML in descriptions is escaped on purpose. Use Markdown.
