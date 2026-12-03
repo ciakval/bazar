@@ -45,7 +45,7 @@ def target_widths(original_width: int) -> list[int]:
     return sorted({min(w, original_width) for w in WIDTHS})
 
 
-def _clean_image(src: Path) -> Image.Image:
+def clean_image(src: Path) -> Image.Image:
     """Open, apply EXIF orientation, convert to sRGB RGB, and return a copy with no metadata."""
     with Image.open(src) as im:
         im.load()
@@ -99,7 +99,7 @@ def process_photo(src: Path, cache_dir: Path) -> ProcessedPhoto:
     if cached is not None:
         return cached
 
-    im = _clean_image(src)
+    im = clean_image(src)
     variants = []
     for width in target_widths(im.width):
         resized = _resize(im, width)

@@ -13,4 +13,4 @@ To add an item, copy an example and rename the folder:
 
 Then edit `item.yaml` and replace the photos.
 
-Photos straight from a phone usually contain the **GPS location** where they were taken. The build removes it from the published site, but the originals committed here keep it. That is why this repo stays private.
+Photos straight from a phone usually contain the **GPS location** where they were taken, and this repo is **public**. After adding photos, run `make photos`: it strips all metadata, applies the rotation and shrinks photos over 2400 px. A pre-commit hook (enabled by `make setup`) refuses photos that still have metadata.

@@ -1,24 +1,9 @@
 import os
 
-from PIL import ExifTags, Image
+from PIL import Image
 
 from bazar.photos import OG_WIDTH, process_photo, target_widths
-from tests.conftest import make_photo
-
-
-def jpeg_with_gps_and_rotation(path):
-    """300x200 pixels stored, EXIF orientation 6 (display rotated 90° → 200x300), with GPS."""
-    im = Image.new("RGB", (300, 200), (200, 30, 30))
-    exif = Image.Exif()
-    exif[ExifTags.Base.Orientation] = 6
-    exif[ExifTags.Base.Make] = "TestPhone"
-    gps = exif.get_ifd(ExifTags.IFD.GPSInfo)
-    gps[ExifTags.GPS.GPSLatitudeRef] = "N"
-    gps[ExifTags.GPS.GPSLatitude] = (50.0, 4.0, 30.0)
-    im.save(path, "JPEG", exif=exif)
-    with Image.open(path) as check:  # the fixture must really carry GPS, or the test proves nothing
-        assert check.getexif().get_ifd(ExifTags.IFD.GPSInfo)
-    return path
+from tests.conftest import jpeg_with_gps_and_rotation, make_photo
 
 
 def outputs(photo):

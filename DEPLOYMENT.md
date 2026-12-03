@@ -17,7 +17,7 @@ Pushing to `main` runs GitHub Actions: the tests (including a build of the real 
 
 ## One-time setup
 
-1. Create a **private** GitHub repo `ciakval/bazar` and push: `git remote add origin git@github.com:ciakval/bazar.git && git push -u origin main`.
+1. Create the **public** GitHub repo and push: `gh repo create ciakval/bazar --public --source=. --remote=origin --push`. Run `make setup` first, so the photo check is active.
 2. Protect `main` (Settings → Branches: block force pushes and deletion).
 3. From the repo root: `~/GIT/bombur-deploy/bin/bombur-onboard bazar 8080`
 4. Re-run the workflow, or push, and check: `curl -I https://bazar.remesh.cz`

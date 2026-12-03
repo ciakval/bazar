@@ -173,4 +173,11 @@ Documents how to:
 - change status, price or text
 - remove an item for good
 
-It covers the `item.yaml` schema and folder naming, and that every change must pass `make build` and `make test` before committing. It also notes that photos are committed as originals and the build strips their metadata, so the originals in git still contain GPS. **The repo should therefore be private** unless originals are pre-stripped. Default: private repo.
+It covers the `item.yaml` schema and folder naming, and that every change must pass `make build` and `make test` before committing.
+
+## Photo safety (public repo)
+
+The GitHub repo is **public** (GitHub Free has no environments or branch protection for private repos), so original photos must be clean *before* they reach git history:
+
+- `make photos` (`python -m bazar.prepare`) rewrites item photos in place when they have EXIF, XMP or comments, or a long edge over 2400 px. It applies the EXIF orientation first, so photos don't end up rotated, and keeps the file format.
+- `python -m bazar.prepare --check [paths]` reports such photos and exits 1. `.githooks/pre-commit` runs it on staged photos (enabled by `make setup`, i.e. `git config core.hooksPath .githooks`), and the test `test_repo_photos_are_safe_to_publish` runs it on all photos in CI.

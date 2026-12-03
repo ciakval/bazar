@@ -1,4 +1,11 @@
-.PHONY: build demo serve test clean
+.PHONY: setup photos build demo serve test clean
+
+setup:
+	git config core.hooksPath .githooks
+	uv sync
+
+photos:
+	uv run python -m bazar.prepare
 
 build:
 	uv run python -m bazar.build

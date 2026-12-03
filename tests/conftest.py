@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 import yaml
-from PIL import Image
+from PIL import ExifTags, Image
 
 SITE = {
     "title": "Testovací bazar",
@@ -40,6 +40,21 @@ def item_data(**overrides) -> dict:
 def make_photo(path: Path, size=(1600, 1200), color=(120, 140, 120)) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     Image.new("RGB", size, color).save(path, "JPEG")
+    return path
+
+
+def jpeg_with_gps_and_rotation(path):
+    """300x200 pixels stored, EXIF orientation 6 (display rotated 90° → 200x300), with GPS."""
+    im = Image.new("RGB", (300, 200), (200, 30, 30))
+    exif = Image.Exif()
+    exif[ExifTags.Base.Orientation] = 6
+    exif[ExifTags.Base.Make] = "TestPhone"
+    gps = exif.get_ifd(ExifTags.IFD.GPSInfo)
+    gps[ExifTags.GPS.GPSLatitudeRef] = "N"
+    gps[ExifTags.GPS.GPSLatitude] = (50.0, 4.0, 30.0)
+    im.save(path, "JPEG", exif=exif)
+    with Image.open(path) as check:  # the fixture must really carry GPS, or the test proves nothing
+        assert check.getexif().get_ifd(ExifTags.IFD.GPSInfo)
     return path
 
 

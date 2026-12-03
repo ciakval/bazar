@@ -1,0 +1,9 @@
+#!/bin/sh
+# The repo is public: refuse to commit photos that still carry metadata (e.g. GPS location)
+# or are oversized. Enabled by `make setup` (git config core.hooksPath .githooks).
+files=$(git diff --cached --name-only --diff-filter=ACMR -- 'items/*/photos/*')
+[ -z "$files" ] && exit 0
+printf '%s\n' "$files" | tr '\n' '\0' | xargs -0 uv run --quiet python -m bazar.prepare --check || {
+  echo "Commit refused. Run 'make photos', then 'git add' the photos again." >&2
+  exit 1
+}
