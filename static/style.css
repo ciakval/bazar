@@ -181,8 +181,8 @@ button.link {
 .price { margin: 0; font-size: 1.6rem; font-weight: 800; }
 .price-new { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .status { display: inline-block; margin: 0.5rem 0 0; padding: 0.15rem 0.6rem; border-radius: 4px; font-weight: 700; }
-.status-reserved { background: var(--tape); }
-.status-sold { background: var(--sticker-sold); }
+.status.status-reserved { background: var(--tape); }
+.status.status-sold { background: var(--sticker-sold); }
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; margin: 1rem 0; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; }
@@ -226,7 +226,7 @@ button.link {
 
 /* Footer, 404 */
 .site-footer { padding-bottom: 2rem; color: var(--muted); font-size: 0.85rem; }
-.page-item .site-footer { padding-bottom: 6rem; }
+.page-item .site-footer { max-width: 60rem; padding-bottom: 6rem; }
 .notfound { padding-top: 3rem; }
 
 @media (prefers-reduced-motion: reduce) {

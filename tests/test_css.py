@@ -30,3 +30,9 @@ def test_text_colour_pairs_meet_wcag_aa():
              ("ink", "sticker-sold"), ("ink", "tape")]
     for fg, bg in pairs:
         assert contrast(v[fg], v[bg]) >= 4.5, f"{fg} on {bg}: {contrast(v[fg], v[bg]):.2f}"
+
+
+def test_status_label_styles_are_scoped():
+    """`status-*` classes are also on <body> and cards: label colours must target `.status` only."""
+    css = (STATIC_DIR / "style.css").read_text(encoding="utf-8")
+    assert not re.search(r"(^|[\s,}])\.status-(reserved|sold)\s*[{,]", css, re.M)
