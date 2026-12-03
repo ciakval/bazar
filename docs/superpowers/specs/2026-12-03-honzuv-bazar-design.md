@@ -47,8 +47,8 @@ intro: |              # Markdown, shown on the index and (short form) on detail 
   …
 seller_name: Honza Remeš
 email: ciakval+bazar@gmail.com
-phone: "+420…"        # shown as text + tel: link
-whatsapp: "420…"      # digits only, for wa.me links
+phone: "+420…"        # optional ("" = not shown); text + tel: link
+whatsapp: "420…"      # optional ("" = no WhatsApp button); digits only, for wa.me links
 default_pickup: Praha …
 hide_sold_by_default: true
 base_url: https://bazar.remesh.cz
@@ -59,7 +59,7 @@ categories:           # key: display name; order = chip order
   ostatni: Ostatní
 ```
 
-The real phone and WhatsApp numbers are filled in during implementation and never invented.
+The real phone and WhatsApp numbers are filled in by Honza and never invented. Both are optional: when empty, the phone line or the WhatsApp button is left out, and e-mail remains the only contact.
 
 ### `item.yaml`
 
@@ -118,7 +118,7 @@ Any key not listed here makes validation fail.
 - The one bold element is the round price sticker. Everything else stays quiet.
 - Palette:
   - paper `#FAFAF7`, ink `#1F2933`, muted `#6B7480`, line `#E3E3DE`
-  - stickers: Kč `#FF7A1A`, zdarma `#2FB463`, dohodou `#3D7BF2`
+  - stickers, with dark ink text: Kč `#FF8A2B`, zdarma `#34C26E`, dohodou `#7FA8FF`, sold `#C9CDD2`. These are lighter than the mockup, because white text on the mockup colours fails AA.
   - reserved tape `#FFD43B`
   - Every text and background pair must meet WCAG AA, so adjust the sticker shades if needed.
 - Type: the system font stack by default. Optionally, one self-hosted display face with Czech diacritics for the title and the stickers. No external requests of any kind.
@@ -132,7 +132,7 @@ Search, pagination, sitemap, RSS, analytics, cookies, a contact form, an English
 
 ## Build
 
-- `build.py` runs on Python 3.13. Dependencies are Jinja2, PyYAML, Pillow and markdown-it-py, pinned in `requirements.txt`.
+- The `bazar` package (`python -m bazar.build`) runs on Python 3.13. Dependencies are Jinja2, PyYAML, Pillow and markdown-it-py, managed with uv (`pyproject.toml` plus `uv.lock`). `--examples` builds the `_priklad-*` items, for previews only.
 - Pipeline: load and validate `site.yaml` and all items, then process photos, then render the templates into `public/`, then copy the static assets.
 - **Validation** collects every error before stopping, e.g. `items/2026-12-kolo/item.yaml: unknown status "sol"`, and exits non-zero. Invalid content never produces output.
 - **Photos:** open the file, apply the EXIF orientation, **convert to sRGB and drop all metadata (EXIF, GPS, XMP, ICC profiles)** and resize. Each photo is written as WebP at widths 400, 1000 and 1800 (never upscaled), and the cover also as a 1200 px JPEG for Open Graph. Output filenames include a content hash, so caching is safe and unchanged photos are skipped on rebuild. The cache lives in `.cache/`, which is git-ignored.
