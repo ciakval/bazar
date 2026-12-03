@@ -9,8 +9,8 @@ terms: |             # shown under the intro and on every item page
   (dětský kroužek, oddíl, školka, neziskovka…), rád slevím – napište.
 seller_name: Honza Remeš
 email: ciakval+bazar@gmail.com
-phone: ""            # e.g. "+420 777 123 456" (shown as text + tel: link) — FILL IN or leave empty
-whatsapp: ""         # digits only, e.g. "420777123456" (for wa.me links) — FILL IN or leave empty
+phone: "+420 733 273 363"
+whatsapp: "420733273363"
 default_pickup: Brno
 hide_sold_by_default: true
 base_url: https://bazar.remesh.cz
