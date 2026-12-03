@@ -18,7 +18,7 @@ from bazar.render import (
     whatsapp_link,
 )
 
-NBSP = " "
+NBSP = "\u00a0"
 SITE = SimpleNamespace(base_url="https://bazar.example.cz/", email="test+bazar@example.com", whatsapp="420777000111")
 ITEM = SimpleNamespace(slug="kolo", title='Kolo "Author" & spol.')
 

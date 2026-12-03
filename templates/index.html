@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block meta %}
+<link rel="canonical" href="{{ base_url }}/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ site.title }}">
+<meta property="og:description" content="{{ site.intro|truncate(160) }}">
+<meta property="og:url" content="{{ base_url }}/">
+<meta property="og:locale" content="cs_CZ">
+{% if items %}
+<meta property="og:image" content="{{ base_url }}/photos/{{ items[0].photos[0].og.name }}">
+{% endif %}
+{% endblock %}
+{% block body_class %}page-index{% endblock %}
+{% block body %}
+<header class="site-header">
+  <h1>{{ site.title }}</h1>
+  <div class="intro">{{ site.intro|markdown }}</div>
+</header>
+<main>
+  {% if show_chips %}
+  <nav class="chips" aria-label="Kategorie">
+    <button type="button" class="chip" data-filter="" aria-pressed="true">Vše <span class="count">{{ items|length }}</span></button>
+    {% for key, name, count in categories %}
+    <button type="button" class="chip" data-filter="{{ key }}" aria-pressed="false">{{ name }} <span class="count">{{ count }}</span></button>
+    {% endfor %}
+  </nav>
+  {% endif %}
+  {% if items %}
+  <ul class="grid">
+    {% for item in items %}{% include "_card.html" %}{% endfor %}
+  </ul>
+  <p class="empty" hidden>V této kategorii teď nic není. <button type="button" class="link" data-action="show-all">Zobrazit vše</button></p>
+  <p class="sold-toggle" hidden data-hide-default="{{ 'true' if site.hide_sold_by_default else 'false' }}"><span class="sold-text"></span> <button type="button" class="link" data-action="toggle-sold"></button></p>
+  {% else %}
+  <p class="empty-site">Momentálně tu nic není. Zkuste se podívat později.</p>
+  {% endif %}
+</main>
+{% endblock %}

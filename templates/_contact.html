@@ -1,0 +1,11 @@
+<section class="contact">
+  {% if item.status == "reserved" %}
+  <p>Věc je rezervovaná, ale rezervace občas sejdou. Napište, pokud chcete být náhradník.</p>
+  {% endif %}
+  <div class="buttons">
+    {% if site.whatsapp %}
+    <a class="btn btn-primary" href="{{ whatsapp_link(site, item) }}" rel="noopener">{{ "Napsat jako náhradník (WhatsApp)" if item.status == "reserved" else "Napsat na WhatsApp" }}</a>
+    {% endif %}
+    <a class="btn {{ 'btn-secondary' if site.whatsapp else 'btn-primary' }}" href="{{ mailto_link(site, item)|obfuscate }}">{{ "Napsat jako náhradník (e-mail)" if item.status == "reserved" else "Napsat e-mail" }}</a>
+  </div>
+</section>

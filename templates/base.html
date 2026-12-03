@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="cs" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.title }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ site.intro|truncate(160) }}{% endblock %}">
+{% block meta %}{% endblock %}
+<link rel="stylesheet" href="{{ asset('style.css') }}">
+<script>document.documentElement.className = "js";</script>
+<script src="{{ asset('app.js') }}" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+{% block body %}{% endblock %}
+<footer class="site-footer">
+  <p>{{ site.title }}. Věci jsou použité a bez záruky.</p>
+</footer>
+<!-- {{ site.title }} {{ version }} ({{ build_id }}) -->
+</body>
+</html>

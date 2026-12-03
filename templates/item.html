@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} – {{ site.title }}{% endblock %}
+{% block description %}{{ item.price|price_label }}, {{ item.condition }}{% endblock %}
+{% block meta %}
+<link rel="canonical" href="{{ url }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ item.title }}">
+<meta property="og:description" content="{{ 'Prodáno' if item.status == 'sold' else item.price|price_label }}, {{ item.condition }}">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:image" content="{{ base_url }}/photos/{{ item.photos[0].og.name }}">
+<meta property="og:image:width" content="{{ item.photos[0].og.width }}">
+<meta property="og:image:height" content="{{ item.photos[0].og.height }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+{% block body_class %}page-item status-{{ item.status }}{% endblock %}
+{% block body %}
+<main class="item">
+  <div class="gallery">
+    <div class="gallery-track" tabindex="0" aria-label="Fotky: {{ item.photos|length|photo_count }}">
+      {% for photo in item.photos %}
+      <a class="gallery-slide" href="/photos/{{ photo.largest.name }}">
+        <img src="/photos/{{ photo.variants[1].name if photo.variants|length > 1 else photo.smallest.name }}"
+             srcset="{% for v in photo.variants %}/photos/{{ v.name }} {{ v.width }}w{% if not loop.last %}, {% endif %}{% endfor %}"
+             sizes="(min-width: 60rem) 60rem, 100vw"
+             width="{{ photo.largest.width }}" height="{{ photo.largest.height }}"
+             alt="{{ item.title }}, foto {{ loop.index }}"{% if not loop.first %} loading="lazy"{% endif %}>
+      </a>
+      {% endfor %}
+    </div>
+    {% if item.photos|length > 1 %}
+    <div class="gallery-controls">
+      <button type="button" class="gallery-prev" aria-label="Předchozí fotka">‹</button>
+      <p class="gallery-counter"><span class="gallery-current">1</span> / {{ item.photos|length }}</p>
+      <button type="button" class="gallery-next" aria-label="Další fotka">›</button>
+    </div>
+    {% endif %}
+  </div>
+  <div class="item-body">
+    <a class="back" href="/">Zpět na nabídku</a>
+    <h1>{{ item.title }}</h1>
+    {% if item.status == "sold" %}
+    <p class="status status-sold">Prodáno</p>
+    {% else %}
+    <p class="price">{{ item.price|price_label }}</p>
+    {% if item.price_new %}<p class="price-new">nové stálo {{ item.price_new|price_label }}</p>{% endif %}
+    {% if item.status == "reserved" %}<p class="status status-reserved">Rezervováno</p>{% endif %}
+    {% endif %}
+    <dl class="facts">
+      <dt>Stav</dt><dd>{{ item.condition }}</dd>
+      {% if item.quantity > 1 %}<dt>Počet</dt><dd>{{ item.quantity }} ks</dd>{% endif %}
+      <dt>Vyzvednutí</dt><dd>{{ item.pickup }}</dd>
+      <dt>Přidáno</dt><dd>{{ item.added|czech_date }}</dd>
+    </dl>
+    <div class="description">{{ item.description|markdown }}</div>
+    {% if item.status != "sold" %}{% include "_contact.html" %}{% endif %}
+    {% include "_seller.html" %}
+    {% set others = related_items(items, item) %}
+    {% if others %}
+    <section class="related">
+      <h2>Další věci</h2>
+      <ul class="grid grid-small">
+        {% for item in others %}{% include "_card.html" %}{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+</main>
+{% if item.status != "sold" %}
+<div class="sticky-bar">
+  <span class="sticky-price">{{ item.price|price_label }}</span>
+  <a class="btn {{ 'btn-secondary' if site.whatsapp else 'btn-primary' }}" href="{{ mailto_link(site, item)|obfuscate }}">E-mail</a>
+  {% if site.whatsapp %}<a class="btn btn-primary" href="{{ whatsapp_link(site, item) }}" rel="noopener">WhatsApp</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% set cover = item.photos[0] %}
+<li class="card status-{{ item.status }}" data-slug="{{ item.slug }}" data-category="{{ item.category }}" data-status="{{ item.status }}">
+  <a href="/{{ item.slug }}/">
+    <div class="card-photo">
+      <img src="/photos/{{ cover.smallest.name }}"
+           srcset="{% for v in cover.variants[:2] %}/photos/{{ v.name }} {{ v.width }}w{% if not loop.last %}, {% endif %}{% endfor %}"
+           sizes="(min-width: 60rem) 25vw, 50vw"
+           width="{{ cover.smallest.width }}" height="{{ cover.smallest.height }}"
+           alt="{{ item.title }}" loading="lazy">
+      <span class="photo-count">{{ item.photos|length|photo_count }}</span>
+      {% if item.status == "sold" %}
+      <span class="sticker sticker-sold">Prodáno</span>
+      {% else %}
+      <span class="sticker sticker-{{ item.price|price_kind }}">{{ item.price|price_label }}</span>
+      {% endif %}
+      {% if item.status == "reserved" %}<span class="tape">Rezervováno</span>{% endif %}
+    </div>
+    <h2 class="card-title">{{ item.title }}</h2>
+    <p class="card-condition">{{ item.condition }}</p>
+  </a>
+</li>
