@@ -1,0 +1,18 @@
+services:
+  web:
+    image: ghcr.io/${GITHUB_REPOSITORY:-ciakval/bazar}:${IMAGE_TAG:-latest}
+    # Caddy on Bombur reaches the site by this name over the "proxy" network; must be unique.
+    container_name: ${CONTAINER_NAME:-bazar-web}
+    restart: unless-stopped
+    env_file: .env
+    read_only: true
+    tmpfs:
+      - /tmp
+    # No "ports:" — Bombur's Caddy proxies to bazar-web:8080 over the proxy network.
+    networks:
+      - default
+      - proxy
+
+networks:
+  proxy:
+    external: true

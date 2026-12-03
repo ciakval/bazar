@@ -1,0 +1,12 @@
+.git
+.github
+.env
+.venv/
+.cache/
+public/
+.pytest_cache/
+__pycache__/
+.superpowers/
+.worktrees/
+docs/
+tests/
